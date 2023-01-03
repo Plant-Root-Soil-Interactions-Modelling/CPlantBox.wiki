@@ -1,4 +1,4 @@
-To launch install and run CPlantBox on the Jülich supercomputer, run the following commands:
+To install and run CPlantBox on the Jülich supercomputer, run the following commands:
 
 ```
 module --force purge
