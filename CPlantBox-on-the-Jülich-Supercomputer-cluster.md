@@ -1,4 +1,4 @@
-To install and run CPlantBox on the Jülich supercomputer (juwels or jureca), run the following commands:
+To install and run CPlantBox on a Jülich supercomputer (juwels or jureca), run the following commands:
 
 ```
 module --force purge
