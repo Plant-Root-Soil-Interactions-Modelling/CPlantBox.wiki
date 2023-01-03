@@ -16,3 +16,9 @@ cd CPlantBox
 cmake .
 make
 ```
+
+when using dumux-rosi, import plantbox before importing rosi_richards:
+```
+import plantbox
+from rosi_richards import RichardsSP  
+```
