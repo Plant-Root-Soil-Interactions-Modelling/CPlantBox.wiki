@@ -1,8 +1,7 @@
-To install and run CPlantBox on the Jülich supercomputer, run the following commands:
+To install and run CPlantBox on the Jülich supercomputer (juwels or jureca), run the following commands:
 
 ```
 module --force purge
-export PYTHONUSERDIR=/p/home/jusers/<USERID>/<computerName>/.local/lib/python3.8/site-packages
 module load Stages/2020
 module load GCC/10.3.0
 module load ParaStationMPI/5.4.10-1
@@ -17,4 +16,3 @@ cd CPlantBox
 cmake .
 make
 ```
-replace <USERID> by your user id and <computerName> by jureca or juwels
