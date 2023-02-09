@@ -1,1 +1,0 @@
-ROSI technical meetings
