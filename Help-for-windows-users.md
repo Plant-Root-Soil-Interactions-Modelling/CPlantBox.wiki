@@ -14,4 +14,4 @@ If you have an adaptive memory allocation for the WSL, the space taken by the WS
 4. Find the path to your wsl space. It should be something like:
  C:\Users\<your name>\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu20.04onWindows_79rhkp1fndgsc\LocalState\ext4.vhdx
 5. save the file in an external drive as backup
-6. run from powershell `Optimize-VHD -Path C:\Users\<our name>\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu20.04onWindows_79rhkp1fndgsc\LocalState\ext4.vhdx -Mode Full`. This should free the unused memory.
+6. run from powershell `Optimize-VHD -Path C:\Users\<your name>\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu20.04onWindows_79rhkp1fndgsc\LocalState\ext4.vhdx -Mode Full`. This should free the unused memory.
