@@ -4,7 +4,7 @@ If you use windows you can:
 1. Set up a virtual machine
 2. Set up a Windows Subsystem for Linux
     1. Follow this WSL2 [installation tutorial](https://docs.microsoft.com/en-us/windows/wsl/install) 
-    2. To use GUI applications, you can follow the instructions in this [tutorial](https://techcommunity.microsoft.com/t5/windows-dev-appconsult/running-wsl-gui-apps-on-windows-10/ba-p/1493242)
+    2. To use GUI applications, you can follow the instructions in this [tutorial](https://techcommunity.microsoft.com/t5/windows-dev-appconsult/running-wsl-gui-apps-on-windows-10/ba-p/1493242). **Many CPlantBox script will hang if you do not have a GUI application**.
 
 # Maintenance
 If you have an adaptive memory allocation for the WSL, the space taken by the WSL will increase according to its need but will not be able to release the memory on its own. If you lack storage on your machine:
