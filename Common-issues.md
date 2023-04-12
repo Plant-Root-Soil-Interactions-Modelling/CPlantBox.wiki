@@ -1,0 +1,34 @@
+# Module not found error
+Description of the issue:
+* The program compiled successfully
+* When trying t launch a python file, the message "ModuleNotFoundError: No module named 'plantbox'" was received.
+
+## Option 1
+The program compiled for a different python version than the one used to launch the python file.
+To test:
+* Get the python version currently used by running `python3 --version` in the linux command line.
+* Go to the CPlantBox root folder. You will find two files with the extension ".so". One of them has a name similar to "plantbox.cpython-YYY-x86_64-linux-gnu.so" . Instead of YYY, you will have the version of python for which CPlantBox was built.
+* If YYY does not correspond to the python version currently used, this might be causing the error.
+Solutions:
+Two solutions are possible:
+1. Delete the "CPlantBox/CMakeFiles" folder, the CMakeCache.txt file and the two .so files. Then re-compile the CPlantBox program. The compiler should use automatically the python version currently used.
+2. Create and activate a conda environment where the default python version is the one for which CPlantBox was built.
+
+## Option 2
+The python software cannot find the plantbox.cpython-YYY-x86_64-linux-gnu.so file
+To test:
+* go to the folder where the plantbox.cpython-YYY-x86_64-linux-gnu.so is located
+* launch python by sending `python3` in the linux command line
+* try to import plantbox by entering `import plantbox` in the python environment
+* If the plantbox package is imported without error, it could be that the search paths in the other python file are wrong
+Solution:
+Add/adapt the python search path in the relevant python file by adding:
+`
+import sys
+sys.path.append("relative path between the current working directory and the location of the .so file")
+`
+ The working directory of the program when launching the python file might not be the file location. Check the working directory by running:
+`
+import os
+print(os.getcwd()) #current working directory
+`
