@@ -1,7 +1,7 @@
 # Module not found error
 Description of the issue:
 * The program compiled successfully
-* When trying t launch a python file, the message "ModuleNotFoundError: No module named 'plantbox'" was received.
+* When trying to launch a python file, the message "ModuleNotFoundError: No module named 'plantbox'" was received.
 
 ## Option 1
 The program compiled for a different python version than the one used to launch the python file.
