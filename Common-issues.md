@@ -26,17 +26,17 @@ Solution:
 
 Add/adapt the python search path in the relevant python file by adding:
 
-`
+```
 import sys
 
 sys.path.append("relative path between the current working directory and the location of the .so file")
-`
+```
 
  The working directory of the program when launching the python file might not be the file location. Check the working directory by running:
 
-`
+```
 import os
 
 print(os.getcwd()) #current working directory
 
-`
+```
