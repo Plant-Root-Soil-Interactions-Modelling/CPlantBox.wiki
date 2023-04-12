@@ -8,7 +8,7 @@ This will launch all the test files.
 If an error is thrown in the C++ core code while using the python wrapping, it might be easier to debug by running troubleshoot assistants for C++.
 - install the gdb debugger
 - open CPlantBox/CMakeLists.txt
-- replace `set(CMAKE_BUILD_TYPE Release)` by `set(CMAKE_BUILD_TYPE Debug)` and `#add_subdirectory(tutorial)` by `add_subdirectory(tutorial)`
+- replace `set(CMAKE_BUILD_TYPE Release)` by `set(CMAKE_BUILD_TYPE Debug)` and `#add_subdirectory(tutorial)` by `add_subdirectory(tutorial)`. Delete the  CMakeCache.txt file and the two .so fies in the CPlantBox root folder. Re-compile CPlantBox.
 - got to CPlantBox/tutorial/examples/old_cpp
 - create a .cpp file based on the python script which threw the error. Use the pre-existing .cpp files as templates
 - open CPlantBox/tutorial/examples/old_cpp/CMakeLists.txt 
