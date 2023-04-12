@@ -21,14 +21,22 @@ To test:
 * launch python by sending `python3` in the linux command line
 * try to import plantbox by entering `import plantbox` in the python environment
 * If the plantbox package is imported without error, it could be that the search paths in the other python file are wrong
+
 Solution:
+
 Add/adapt the python search path in the relevant python file by adding:
+
 `
 import sys
+
 sys.path.append("relative path between the current working directory and the location of the .so file")
 `
+
  The working directory of the program when launching the python file might not be the file location. Check the working directory by running:
+
 `
 import os
+
 print(os.getcwd()) #current working directory
+
 `
