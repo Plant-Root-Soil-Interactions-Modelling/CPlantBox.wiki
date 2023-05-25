@@ -1,8 +1,8 @@
 # Compilation on the cluster
 
-CPlantBox: just git clone, cmake . & make, and everything should work
+_CPlantBox:_ just git clone, cmake . & make, and everything should work
 
-Dumux-rosi: currently we are having problems building. The script [installDumuxRosi_Ubuntu.py](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox/blob/master/installDumuxRosi_Ubuntu.py) will be adapted to work on the cluster.  
+_Dumux-rosi:_ currently we are having problems building. The script [installDumuxRosi_Ubuntu.py](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox/blob/master/installDumuxRosi_Ubuntu.py) will be adapted to also work on the cluster.  
 
 # How to run a job
 
@@ -10,5 +10,15 @@ Do not run simulations directly on the master node. The master node is used only
 
 A job can be started by `$ sbatch some_job.sh`. The command `$ squeue` will show all running jobs including job id, `$ scancel [jobid]`, will terminate the job. Two example batch files: [job_single.sh](https://github.com/Plant-Root-Soil-Interactions-Modelling/dumux-rosi/blob/master/python/coupled/upscaling/jobs/job_single.sh) to start a single threaded job, and [job.sh](https://github.com/Plant-Root-Soil-Interactions-Modelling/dumux-rosi/blob/master/python/coupled/upscaling/jobs/job.sh) to start multiple single threaded jobs.
 
+* Do not use graphical outputs 
+* Write out useful simulation results (you need to work with those outputs in post-processing). 
+* Console outputs are written to slurm-[jobid].out. Don’t write too much to the console if you send many parallel jobs. 
 
 # Useful tools
+
+* If you need to edit a file in the console and you don’t know how to use _vi_ or _emacs_ use nano (which is simpler)
+* Jupyter Lab -> https://ibg3113.ibg.kfa-juelich.de/user/username/lab (you must be connected via VPN)
+* rsync (e.g. rsync -avzP username@ibg3113.ibg.kfa-juelich.de:/home/username/DUMUX/dumux-rosi/python/coupled/upscaling/results/ results/)
+* Mount cluster to have external drive (Windows: sshfs, convert key to rsa)
+* FileZilla, WinSCP 
+
