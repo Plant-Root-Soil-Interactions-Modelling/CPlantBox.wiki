@@ -22,3 +22,7 @@ A job can be started by `$ sbatch some_job.sh`. The command `$ squeue` will show
 * Mount cluster to have external drive (Windows: sshfs, convert key to rsa)
 * FileZilla, WinSCP 
 
+# Questions and Answers
+
+Please use our groups slack channel, Root Modelling Lab #rosi_technial.
+
