@@ -6,10 +6,11 @@ _Dumux-rosi:_ currently we are having problems building. The script [installDumu
 
 # How to run a job
 
-Do not run simulations directly on the master node. The master node is used only for installation, compilation, or small tests. The cluster uses _slurm_ as job management. 
+Do not run simulations directly on the master node. The master node is only used for installation, compilation, or small tests. The IBG-3 cluster uses _slurm_ as job management. 
 
 A job can be started by `$ sbatch some_job.sh`. The command `$ squeue` will show all running jobs including job id, `$ scancel [jobid]`, will terminate the job. Two example batch files: [job_single.sh](https://github.com/Plant-Root-Soil-Interactions-Modelling/dumux-rosi/blob/master/python/coupled/upscaling/jobs/job_single.sh) to start a single threaded job, and [job.sh](https://github.com/Plant-Root-Soil-Interactions-Modelling/dumux-rosi/blob/master/python/coupled/upscaling/jobs/job.sh) to start multiple single threaded jobs.
 
+Generally, 
 * Do not use graphical outputs 
 * Write out useful simulation results (you need to work with those outputs in post-processing). 
 * Console outputs are written to slurm-[jobid].out. Don’t write too much to the console if you send many parallel jobs. 
