@@ -14,7 +14,7 @@ module load SciPy-Stack
 ```
 If you want to use CPlantBox, you can then install it directly:
 ```
-git clone https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git
+git clone --depth 1 -b stable_v2.1 https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git
 cd CPlantBox
 cmake .
 make
