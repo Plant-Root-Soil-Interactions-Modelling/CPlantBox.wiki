@@ -2,7 +2,7 @@
 
 _CPlantBox:_ just git clone, cmake . & make, and everything should work
 
-_Dumux-rosi:_ currently we are having problems building. The script [installDumuxRosi_Ubuntu.py](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox/blob/master/installDumuxRosi_Ubuntu.py) will be adapted to also work on the cluster.  
+_Dumux-rosi:_ Upload and run the script [installDumuxRosi_Ubuntu.py](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox/blob/master/installDumuxRosi_Ubuntu.py).  For security, create and activate a specific conda environment before launching the installation script.
 
 # How to run a job
 
