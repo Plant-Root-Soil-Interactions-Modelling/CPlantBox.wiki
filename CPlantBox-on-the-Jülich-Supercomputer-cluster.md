@@ -1,4 +1,4 @@
-To install and run CPlantBox on a Jülich supercomputer (juwels or jureca), run the following commands:
+To install and run Dumux-Rosi or CPlantBox on a Jülich supercomputer (juwels or jureca), run the following commands:
 
 ```
 module --force purge
@@ -11,13 +11,16 @@ module load OpenCV
 module load CMake
 module load SciPy-Stack
 
+```
+If you want to use CPlantBox, you can then install it directly:
+```
 git clone https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git
 cd CPlantBox
 cmake .
 make
 ```
-
-when using dumux-rosi, import plantbox before importing rosi_richards:
+If you want to use Dumux-rosi, you can upload and run the installation script  [installdrosi_JSC.py](https://github.com/Plant-Root-Soil-Interactions-Modelling/dumux-rosi/blob/master/installdrosi_JSC.py) .\
+When using dumux-rosi, import plantbox before importing rosi_richards:
 ```
 import plantbox
 from rosi_richards import RichardsSP  
