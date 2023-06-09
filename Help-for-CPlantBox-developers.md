@@ -15,4 +15,4 @@ If an error is thrown in the C++ core code while using the python wrapping, it m
 - replace `add_executable(test test_plant.cpp)` by `add_executable(test <the name of your cpp file>.cpp)`
 - go back to the root folder and rebuild CPlantBox
 - go back to CPlantBox/tutorial/examples/old_cpp
-- run `gdb test` and then `r` if an error occurs, send `bt` to do backtracking.
+- run `gdb test` and then `r`. If an error occurs, send `bt` to do backtracking.
