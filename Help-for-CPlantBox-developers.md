@@ -1,10 +1,10 @@
-1. Testing new modules
+# Testing new modules
 Once new modules have been added/existing modules have been modified, check for backward compatibility by running the scripts in the test folder.
 In the root folder run:
 `cd test
 for f in *.py; do python3 "$f"; done`
 This will launch all the test files. 
-2. Troubleshooting
+# Troubleshooting
 If an error is thrown in the C++ core code while using the python wrapping, it might be easier to debug by running troubleshoot assistants for C++.
 - install the gdb debugger
 - open CPlantBox/CMakeLists.txt
