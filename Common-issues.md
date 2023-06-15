@@ -51,8 +51,11 @@ The growth delay of the laterals is represented according to the value of the se
 
 # The CPlantBox repository is too big/heavy
 Currently the CPlantBox repository is quite heavy, in part because of the history. We will remove unwanted history. in the mean time, you can use `git clone --single-branch --depth=1 -b [branch] [link]` to have lighter repo locally. it s the cloning method currently implemented in the python install files.
+
 if you want to switch branch afterwards, use:
-`git remote set-branches origin <name of branch>`
-`git fetch -v --depth=1`
-`git checkout <name of branch>`
-`git branch -a`
+```
+git remote set-branches origin <name of branch>
+git fetch -v --depth=1
+git checkout <name of branch>
+git branch -a
+```
