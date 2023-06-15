@@ -40,3 +40,12 @@ import os
 print(os.getcwd()) #current working directory
 
 ```
+
+# Definition of the lateral growth delay
+
+The growth delay of the laterals is represented according to the value of the seed parameter *DelayDefinition* parameter (either 0, 1, or 2):
+
+1. according to the growth rate (*r*) and the apical distance (*la*) of the parent root
+2. from the growth delay value (*ldelay*) of the parrent root
+3. from the growth delay value (*ldelay*) of the lateral
+
