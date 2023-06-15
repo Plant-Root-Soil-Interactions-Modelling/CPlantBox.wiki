@@ -50,7 +50,7 @@ The growth delay of the laterals is represented according to the value of the se
 2. from the growth delay value (*ldelay*) of the lateral
 
 # The CPlantBox repository is too big/heavy
-Currently the CPlantBox repository is quite heavy, in part because of the history. We will remove unwanted history. in the mean time, you can use `git clone --single-branch --depth=1 -b [branch] [link]` to have lighter repo locally. it s the cloning method currently implemented in the python install files.
+Currently the CPlantBox repository is quite heavy, in part because of the history. We will remove unwanted history. in the mean time, you can use `git clone --single-branch --depth=1 -b [branch] https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git` to have lighter repo locally. it s the cloning method currently implemented in the python install files.
 
 if you want to switch branch afterwards, use:
 ```
