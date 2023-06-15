@@ -46,6 +46,6 @@ print(os.getcwd()) #current working directory
 The growth delay of the laterals is represented according to the value of the seed parameter *DelayDefinition* parameter (either 0, 1, or 2):
 
 0. according to the growth rate (*r*) and the apical distance (*la*) of the parent root
-1. from the growth delay value (*ldelay*) of the parrent root
+1. from the growth delay value (*ldelay*) of the parrent organ
 2. from the growth delay value (*ldelay*) of the lateral
 
