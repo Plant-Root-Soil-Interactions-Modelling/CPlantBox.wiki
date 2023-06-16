@@ -59,3 +59,18 @@ git fetch -v --depth=1
 git checkout <name of branch>
 git branch -a
 ```
+# I cannot push my branch to the remote repository
+If you have installed CPlantBox via the python install scripts, the remote repository is saved by git is formated as "https://[...]", which does not allow you to push your branch. You can check if that is the case by running in the CPlantBox root folder:
+```
+git remote -v
+```
+If you get:
+```
+https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git
+```
+you need to change the format.\
+Run:
+```
+git remote set-url origin git@github.com:Plant-Root-Soil-Interactions-Modelling/CPlantBox.git
+```
+You should now be able to push.
