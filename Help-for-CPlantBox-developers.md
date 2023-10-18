@@ -4,7 +4,7 @@ For security, changes cannot be pushed directly to the master and stable branche
 The steps for pushing a change are:
 - commit and add your changes: `git add -A && git commit -m "Your Message"`
 - push you adapted branch to the repository under a new name to create a new branch: `git push origin <your local branch name>:<temporary branch name for github>`
-- go on github and make a merge request from <temporary branch name for github> to the master branch
+- go on github and make a merge request from <temporary branch name for github> to the master branch\
 At regular intervals, the master branch will be merged into a new stable branch that will be the new default branch for users.
 
 # Testing new modules
