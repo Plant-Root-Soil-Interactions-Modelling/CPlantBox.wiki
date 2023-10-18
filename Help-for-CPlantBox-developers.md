@@ -1,5 +1,5 @@
 # Rules for contributing
-To limit the size of the repository, large files should not be added to the history of a branch. Therefore, it is recommended to not commit/add result files when commiting changes. You can do it by writing/putting all your result files in a result folder adding a 'gitignore' file in the parent folder, similar to [the one in experimental/phloem_flow/for_dumuxRosi](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox/blob/master/experimental/phloem_flow/for_dumuxRosi/.gitignore).
+To limit the size of the repository, large files should not be added to the history of a branch. Therefore, it is recommended to not commit/add result files when commiting changes. You can do it by writing/putting all your result files in a result folder adding a 'gitignore' file in the parent folder, similar to [the one in experimental/phloem_flow/for_dumuxRosi](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox/blob/master/experimental/phloem_flow/for_dumuxRosi/.gitignore).\
 For security, changes cannot be pushed directly to the master and stable branches.
 The steps for pushing a change are:
 - commit and add your changes: `git add -A && git commit -m "Your Message"`
