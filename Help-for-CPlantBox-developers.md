@@ -29,8 +29,10 @@ If an error is thrown in the C++ core code while using the python wrapping, it m
 The PiafMunch phloem module requires the suitsparse and sundial libraries. Those libraries are already compiled and the header files are in the 'CPlantBox/src/external' folder. In case it becomes necessary to re-compile the libraries, follow the instructions below to install the libraries in '/usr/local'. You can then either copy-paste the necessary libraries and headers from '/usr/local' to 'CPlantBox/src/external' or change the install path.
 
 ##       suitsparse (5.3.0)
-You might need to install first the dependencies, such as GUAL, and then the rest. Thus, run:
-```sudo apt install libopenblas-dev```
+To compile suitspares, you might need to install first its dependencies. Thus, run:
+```
+sudo apt install libopenblas-dev
+```
 Then download the zip folder containing suitsparse from https://github.com/DrTimothyAldenDavis/SuiteSparse/releases/tag/v5.3.0
 Note that the full compilation of the whole SuiteSparse package is not required:
 PiafMunch requires the  SuiteSparseConfig, BTF, AMD, COLAMD and KLU (1.3.9) libraries only. After unzipping and going into the SuiteSparse root folder, run:
