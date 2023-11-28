@@ -25,3 +25,45 @@ If an error is thrown in the C++ core code while using the python wrapping, it m
 - go back to the root folder and rebuild CPlantBox
 - go back to CPlantBox/tutorial/examples/old_cpp
 - run `gdb test` (or `gdb --args executablename arg1` to pass commandline arguments) and then `r`. If an error occurs, send `bt` to do backtracking.
+# Compiling the sundial and suitsparse libraries
+The PiafMunch phloem module requires the suitsparse and sundial libraries. Those libraries are already compiled and the header files are in the 'CPlantBox/src/external' folder. In case it becomes necessary to re-compile the libraries, follow the instructions below to install the libraries in '/usr/local'. You can then either copy-paste the necessary libraries and headers from '/usr/local' to 'CPlantBox/src/external' or change the install path.
+
+##       suitsparse (5.3.0)
+You might need to install first the dependencies, such as GUAL, and then the rest. Thus, run:
+```sudo apt install libopenblas-dev```
+Then download the zip folder containing suitsparse from https://github.com/DrTimothyAldenDavis/SuiteSparse/releases/tag/v5.3.0
+Note that the full compilation of the whole SuiteSparse package is not required:
+PiafMunch requires the  SuiteSparseConfig, BTF, AMD, COLAMD and KLU (1.3.9) libraries only. After unzipping and going into the SuiteSparse root folder, run:
+
+```
+cd GraphBLAS/build ; cmake .. ; make 
+cd ../build ; sudo make install
+cd ../..
+make library
+sudo make install INSTALL=  /usr/local
+```
+
+##       sundials (4.0.2)
+
+Download sundials from: https://github.com/m-giraud/sundials4.0.2_bu
+or from: https://github.com/LLNL/sundials
+Then run:
+
+```
+sudo apt install cmake-curses-gui
+ccmake -S. -BBuild
+```
+This will open a GUI where you can manually adapt the CMake options.
+Set the following install paths and options:
+    ==> KLU_lib : /usr/local/lib
+    ==> KLU_include: /usr/local/include
+    ==> CMAKE_C_FLAG: -fPIC
+Then, press 'g' to generate and exit.
+Then, run:
+
+```
+cmake --build Build
+cd ../Build
+sudo make install
+```
+The header files and libraries are at /usr/local/lib,  /usr/local/include. You do not need all the libraries and header files of SuitSparse and Sundials. Compile and paste the ones which have the same name as those in 'src/external/suitsparse' and 'src/external/sundials'.
