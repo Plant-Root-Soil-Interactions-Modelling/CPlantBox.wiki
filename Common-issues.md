@@ -60,7 +60,7 @@ git fetch -v --depth=1
 rm -rf src/external/pybind11
 git rm -r --cached src/external/pybind11
 git stash
-git checkout <name of branch>
+git checkout -b <new_local_branch_name> origin/<remote_branch_name>
 git branch -a 
 rm -rf src/external/pybind11
 git rm -r --cached src/external/pybind11
