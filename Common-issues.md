@@ -62,6 +62,8 @@ git rm -r --cached src/external/pybind11
 git stash
 git checkout <name of branch>
 git branch -a 
+rm -rf src/external/pybind11
+git rm -r --cached src/external/pybind11
 git submodule add --force -b stable https://github.com/pybind/pybind11.git ./src/external/pybind11
 cmake .
 make
