@@ -53,15 +53,15 @@ The growth delay of the laterals is represented according to the value of the se
 Currently the CPlantBox repository is quite heavy, in part because of the history. We will remove unwanted history. in the mean time, you can use `git clone --single-branch --depth=1 -b [branch] https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git` to have lighter repo locally. it s the cloning method currently implemented in the python install files.
 
 # I want to switch the CPlantBox branch
-if you want to switch branch after the first CPlantBox installation, use:
+if you want to switch to the <remote_branch_name> branch after the first CPlantBox installation, use:
 ```
-git remote set-branches origin <name of branch>
+git remote set-branches origin <remote_branch_name>
 git fetch -v --depth=1
 rm -rf src/external/pybind11
 git rm -r --cached src/external/pybind11
 git stash
 git checkout -b <new_local_branch_name> origin/<remote_branch_name>
-git branch -a 
+git branch -a # check that you are on <new_local_branch_name>
 rm -rf src/external/pybind11
 git rm -r --cached src/external/pybind11
 git submodule add --force -b stable https://github.com/pybind/pybind11.git ./src/external/pybind11
