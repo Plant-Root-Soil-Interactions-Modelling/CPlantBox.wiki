@@ -2,14 +2,15 @@ To install and run Dumux-Rosi or CPlantBox on a Jülich supercomputer (juwels or
 
 ```
 module --force purge
-module load Stages/2020
-module load GCC/10.3.0
-module load ParaStationMPI/5.4.10-1
-module load GCCcore/.10.3.0
-module load Python/3.8.5
+module load Stages/2023
+module load GCC
+module load ParaStationMPI
+# module load GCCcore/.10.3.0
+module load Python 
 module load OpenCV
 module load CMake
 module load SciPy-Stack
+module load VTK
 
 ```
 If you want to use CPlantBox, you can then install it directly:
