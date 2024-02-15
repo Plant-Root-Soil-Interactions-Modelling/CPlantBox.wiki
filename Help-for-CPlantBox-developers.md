@@ -10,7 +10,7 @@ At regular intervals, the master branch will be merged into a new stable branch 
 # Testing new modules
 Once new modules have been added/existing modules have been modified, check for backward compatibility by running the scripts in the test folder.
 In the root folder run:
-`cd test
+`cd test \
 for f in *.py; do python3 "$f"; done`
 This will launch all the test files. 
 # Troubleshooting
