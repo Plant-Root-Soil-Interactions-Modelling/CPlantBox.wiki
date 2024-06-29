@@ -57,14 +57,10 @@ if you want to switch to the <remote_branch_name> branch after the first CPlantB
 ```
 git remote set-branches origin <remote_branch_name>
 git fetch -v --depth=1
-rm -rf src/external/pybind11
-git rm -r --cached src/external/pybind11
 git stash
 git checkout -b <new_local_branch_name> origin/<remote_branch_name>
 git branch -a # check that you are on <new_local_branch_name>
-rm -rf src/external/pybind11
-git rm -r --cached src/external/pybind11
-git submodule add --force -b stable https://github.com/pybind/pybind11.git ./src/external/pybind11
+git submodule update --recursive --init
 cmake .
 make
 ```
