@@ -79,3 +79,13 @@ Run:
 git remote set-url origin git@github.com:Plant-Root-Soil-Interactions-Modelling/CPlantBox.git
 ```
 You should now be able to push.
+
+# Issues with OpenGL
+If, after using the python instal scripts, you get the error message \
+`vtkXOpenGLRenderWindow (0x55b2f1b0cbb0): Cannot create GLX context.  Aborting.`\
+when running some of the CPlantBox examples, try the following commands:
+```
+sudo apt install libglu1-mesa-dev freeglut3-dev mesa-common-dev 
+export DISPLAY=:0 
+export LIBGL_ALWAYS_INDIRECT=0
+```
