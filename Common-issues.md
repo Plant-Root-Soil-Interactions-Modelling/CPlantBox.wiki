@@ -91,3 +91,9 @@ sudo apt install mesa-utils libglu1-mesa-dev freeglut3-dev mesa-common-dev
 export DISPLAY=:0 
 export LIBGL_ALWAYS_INDIRECT=0
 ```
+to avoid having to run
+```
+export DISPLAY=:0 
+export LIBGL_ALWAYS_INDIRECT=0
+```
+For each new WSL session, you can add these commands at the end of either the "/etc/bash.bashrc" or "~/.bashrc" file.
