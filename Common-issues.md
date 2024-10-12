@@ -80,7 +80,7 @@ git remote set-url origin git@github.com:Plant-Root-Soil-Interactions-Modelling/
 ```
 You should now be able to push.
 
-# Issues with OpenGL
+# Issues with the OpenGL
 If, after using the python install scripts, you get the error message \
 `vtkXOpenGLRenderWindow (0x55b2f1b0cbb0): Cannot create GLX context.  Aborting.`\
 when running some of the CPlantBox examples, try the following commands:
@@ -92,8 +92,20 @@ export DISPLAY=:0
 export LIBGL_ALWAYS_INDIRECT=0
 ```
 to avoid having to run
-```
+```bash
 export DISPLAY=:0 
 export LIBGL_ALWAYS_INDIRECT=0
 ```
 For each new WSL session, you can add these commands at the end of either the "/etc/bash.bashrc" or "~/.bashrc" file.
+
+# Wrong default backend for matplotlib
+If, when using matplotlib.pyplot (e.g., `plt.show(1,1)`), you get the following error message:
+```
+Failed to create wl_display (No such file or directory)
+qt.qpa.plugin: Could not load the Qt platform plugin "wayland" in "" even though it was found.
+```
+It is necessary to change the default backend for matplotlib to `tk`:
+```bash
+touch ~/.config/matplotlib/matplotlibrc # creates the files if it does not exist
+echo "backend: TkAgg" >> ~/.config/matplotlib/matplotlibrc ## append to the file
+```
