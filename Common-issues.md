@@ -41,6 +41,28 @@ print(os.getcwd()) #current working directory
 
 ```
 
+## Option 3
+If you are using VSCode, the working directory will often be the root directory of the folder, whereas the CPlantBox python files assumer that the working directory is the corrent directory of the file. Moreover, it could be that VSCode is not using the virtual environment in which CPlantBox was compiled and the necessary libraries were downloaded. To change accordingly the behavior of VSCode, follow the steps below:
+- open VScode and connect to WSL
+- type on the keyboard keys "ctrl" + "shift" + "P"
+- type: "Preferences: Open Remote Settings (JSON)" and select the first element in the list of files recommended by VSCode
+- paste the following line in the file: 
+
+```
+{
+  "python.defaultInterpreterPath": <path to python in your virtual environment>,
+  "python.terminal.executeInFileDir": true
+}
+```
+
+- restart VSCode.
+```
+<path to python in your virtual environment> 
+``` 
+could be for example "~/cpbenv/bin/python3.12".
+
+NB: setting "python.terminal.executeInFileDir" to true will mean that VSCode will move to the folder in which the file launched is located. However, that will usually occure after the file is run for the first time. So you would then need to run the file twice (getting the 'module not found error' the first time).
+
 # Definition of the lateral growth delay
 
 The growth delay of the laterals is represented according to the value of the seed parameter *DelayDefinition* parameter (either 0, 1, or 2):
