@@ -14,7 +14,17 @@ If you have an adaptive memory allocation for the WSL, the space taken by the WS
 4. Find the path to your wsl space. It should be something like:
  C:\Users\<your name>\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu20.04onWindows_79rhkp1fndgsc\LocalState\ext4.vhdx
 5. save the file in an external drive as backup
-6. run from powershell `Optimize-VHD -Path C:\Users\<your name>\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu20.04onWindows_79rhkp1fndgsc\LocalState\ext4.vhdx -Mode Full`. This should free the unused memory.
+6. Option 1: run from powershell `Optimize-VHD -Path C:\Users\<your name>\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu24.04LTS_79rhkp1fndgsc\LocalState\ext4.vhdx -Mode Full`. This should free the unused memory.\
+   Option 2:
+```
+diskpart
+# open window Diskpart
+select vdisk file="C:\Users\<your name>\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu24.04LTS_79rhkp1fndgsc\LocalState\ext4.vhdx"
+attach vdisk readonly
+compact vdisk
+detach vdisk
+exit
+```
 
 Moreover, WSL can store a lot of files in the folder `C:\Users\<your name>\AppData\Local\Temp/wsl-crashes` (more than 20GB). You can manually delte those files by opnening PowerShell in administrator mode and runnin:
 `Remove-Item -Path "C:\Users\<your name>\AppData\Local\Temp\wsl-crashes\*" -Recurse -Force`
