@@ -1,14 +1,3 @@
-# Compilation on the cluster
-
-_CPlantBox:_ just do
-```
-git clone --depth 1 -b stable_v2.1 https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git
-cmake . && make
-```
-and everything should work
-
-_Dumux-rosi:_ Upload and run the script [installDumuxRosi_Ubuntu.py](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox/blob/master/installDumuxRosi_Ubuntu.py).  For security, create and activate a specific conda environment before launching the installation script.
-
 # How to run a job
 
 Do not run simulations directly on the master node. The master node is only used for installation, compilation, or small tests. The IBG-3 cluster uses _slurm_ as job management. 
@@ -27,6 +16,35 @@ Generally,
 * rsync (e.g. rsync -avzP username@ibg3113.ibg.kfa-juelich.de:/home/username/DUMUX/dumux-rosi/python/coupled/upscaling/results/ results/)
 * Mount cluster to have external drive (Windows: sshfs, convert key to rsa)
 * FileZilla, WinSCP 
+
+# Bash fiel sample
+```
+#!/bin/bash
+#
+#SBATCH --job-name=<JobName>
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks=<N_tasks>
+#SBATCH --nodes=1
+#SBATCH --partition=cpu128
+#SBATCH --time=20-00:00:00
+#SBATCH --mem=<totalmemory>
+#SBATCH --mail-type=BEGIN,TIME_LIMIT_50,END,FAIL,ALL
+#SBATCH --mail-user=<email>
+#SBATCH --output=./slurmOut/slurm-%j.out
+#SBATCH --error=./slurmErr/slurm-%j.err
+
+
+export OMPI_MCA_btl=^openib
+module load openmpi/4.1.4
+
+cd <path to script>
+
+python3 myScript.py $1 $2
+```
+The items $1, mean that you can send an input to you bash file, which will be passed to your python file:
+```
+sbatch myBash.sh item1 27
+```
 
 # Questions and Answers
 
