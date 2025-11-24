@@ -28,6 +28,28 @@ If an error is thrown in the C++ core code while using the python wrapping, it m
 # Compiling the sundial and suitsparse libraries
 The PiafMunch phloem module requires the suitsparse and sundial libraries. Those libraries are already compiled and the header files are in the 'CPlantBox/src/external' folder. In case it becomes necessary to re-compile the libraries, follow the instructions below to install the libraries in '/usr/local'. You can then either copy-paste the necessary libraries and headers from '/usr/local' to 'CPlantBox/src/external' or change the install path.
 
+# Using CPlantBox without installing
+In case you do not wish to run `make install` after building CPlantBox, you can add the code snippet below atthe beginning of the Python files to run the examples:
+```
+import types
+import importlib
+import os
+import sys
+SRC_PATH = "../../src/"
+sys.path.append("../.."); sys.path.append(SRC_PATH)
+plantbox = types.SimpleNamespace()
+
+for name in os.listdir(SRC_PATH):
+    folder_path = os.path.join(SRC_PATH, name)
+    if os.path.isdir(folder_path) and not name.startswith('__'):
+        try:
+            module = importlib.import_module(name)
+            setattr(plantbox, name, module)
+            sys.modules[f'plantbox.{name}'] = module
+        except ModuleNotFoundError:
+            pass
+```
+
 ##       suitsparse (5.3.0)
 To compile suitspares, you might need to install first its dependencies. Thus, run:
 ```
