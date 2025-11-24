@@ -33,7 +33,7 @@ Generally,
 #SBATCH --output=./slurmOut/slurm-%j.out
 #SBATCH --error=./slurmErr/slurm-%j.err
 
-
+<activate your virtual/conda/mamba environment>
 export OMPI_MCA_btl=^openib
 module load openmpi/4.1.4
 
