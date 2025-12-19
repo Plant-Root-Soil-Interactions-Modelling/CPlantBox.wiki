@@ -50,8 +50,7 @@ If you are using VSCode, the working directory will often be the root directory 
 
 ```
 {
-  "python.defaultInterpreterPath": <path to python in your virtual environment>,
-  "python.terminal.executeInFileDir": true
+  "python.defaultInterpreterPath": <path to python in your virtual environment>
 }
 ```
 
@@ -61,7 +60,6 @@ If you are using VSCode, the working directory will often be the root directory 
 ``` 
 could be for example "~/cpbenv/bin/python3.12".
 
-NB: setting "python.terminal.executeInFileDir" to true will mean that VSCode will move to the folder in which the file launched is located. However, that will usually occure after the file is run for the first time. So you would then need to run the file twice (getting the 'module not found error' the first time).
 
 # Definition of the lateral growth delay
 
