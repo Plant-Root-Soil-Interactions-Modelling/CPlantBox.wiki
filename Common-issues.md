@@ -60,6 +60,13 @@ If you are using VSCode, the working directory will often be the root directory 
 ``` 
 could be for example "~/cpbenv/bin/python3.12".
 
+## Option 4
+
+When using VSCode, the terminal might need to restart once in a while. After this restart VSCode will not use the virtual environment. To use everything again enter:
+```
+source /home/<username>/<environment name>/bin/activate
+```
+into your terminal.
 
 # Definition of the lateral growth delay
 
