@@ -136,3 +136,29 @@ It is necessary to change the default backend for matplotlib to `tk`:
 touch ~/.config/matplotlib/matplotlibrc # creates the files if it does not exist
 echo "backend: TkAgg" >> ~/.config/matplotlib/matplotlibrc ## append to the file
 ```
+# Using CPlantBox without installing
+If you would like to use CPlantBox without having to install it, you can add this code snippet at the begining of your scripts:
+
+```
+import types
+import importlib
+import os
+import sys
+SRC_PATH = "../../" # change to the path to the root folder
+sys.path.append(SRC_PATH); sys.path.append(SRC_PATH + "src/"); 
+
+# Create a fake plantbox namespace
+plantbox = types.SimpleNamespace()
+
+# Automatically import all folders inside src and attach to plantbox
+for name in os.listdir(SRC_PATH):
+    folder_path = os.path.join(SRC_PATH, name)
+    if os.path.isdir(folder_path) and not name.startswith('__'):
+        try:
+            module = importlib.import_module(name)
+            setattr(plantbox, name, module)
+            sys.modules[f'plantbox.{name}'] = module
+        except ModuleNotFoundError:
+            # skip folders that are not importable as modules
+            pass
+```
