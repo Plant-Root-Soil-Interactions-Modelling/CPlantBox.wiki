@@ -137,7 +137,7 @@ touch ~/.config/matplotlib/matplotlibrc # creates the files if it does not exist
 echo "backend: TkAgg" >> ~/.config/matplotlib/matplotlibrc ## append to the file
 ```
 # Using CPlantBox without installing
-If you would like to use CPlantBox without having to install it, you can add this code snippet at the begining of your scripts:
+If you would like to use CPlantBox without having to install it, you can add this code snippet at the begining of your scripts (before all the imports):
 
 ```
 import types
