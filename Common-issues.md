@@ -144,8 +144,8 @@ import types
 import importlib
 import os
 import sys
-SRC_PATH = "../../" # change to the path to the root folder
-sys.path.append(SRC_PATH); sys.path.append(SRC_PATH + "src/"); 
+SRC_PATH = "../../src/" # change to the path to the root folder
+sys.path.append(SRC_PATH); sys.path.append("../.."); 
 
 # Create a fake plantbox namespace
 plantbox = types.SimpleNamespace()
