@@ -162,3 +162,25 @@ for name in os.listdir(SRC_PATH):
             # skip folders that are not importable as modules
             pass
 ```
+
+
+# updating PyBind11 for old CPlantBox installations
+If you would liek to use an ald CPlantBox version but need to update the inner pybind11 library, use the code below:
+```
+"""
+clone pybind11
+"""
+import os
+import sys
+import shutil
+import subprocess
+
+if os.path.exists("./src/external/pybind11"):
+    subprocess.run(['rm', '-rf', 'src/external/pybind11'])  # delete folder
+subprocess.run(['git', 'rm', '-r', '--cached', 'src/external/pybind11'])  # take out git cache for pybind11
+subprocess.run(['git', 'submodule', 'add', '--force', '-b', 'stable', 'https://github.com/pybind/pybind11.git', './src/external/pybind11'])
+
+subprocess.run(['cmake', '.'])
+subprocess.run(['make'])
+os.chdir("..")
+```
