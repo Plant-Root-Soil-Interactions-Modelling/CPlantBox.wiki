@@ -184,3 +184,15 @@ subprocess.run(['cmake', '.'])
 subprocess.run(['make'])
 os.chdir("..")
 ```
+
+# conflicting installation of dumux
+When dumux has been installed outside of a virtual environment on the Linux user, the installation script for dumux-rosi will fail after installing CPlantBox with the following error:
+```
+ERROR: multiple definition of module dumux-rosi
+previous defined in:
+  /home/*username*/testdumux/dumux/dumux-rosi/dune.module
+redefined in:
+  /usr/local/lib/dunecontrol/dumux-rosi/dune.module
+```
+
+Going to /usr/local/lib and deleting dunecontrol resolves the issue.
