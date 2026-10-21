@@ -77,10 +77,15 @@ The growth delay of the laterals is represented according to the value of the se
 2. from the growth delay value (*ldelay*) of the lateral
 
 # The CPlantBox repository is too big/heavy
-Currently the CPlantBox repository is quite heavy, in part because of the history. We will remove unwanted history. in the mean time, you can use `git clone --single-branch --depth=1 -b [branch] https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git` to have lighter repo locally. it s the cloning method currently implemented in the python install files.
+Currently the CPlantBox repository is quite heavy, in part because of the history. We will remove unwanted history. in the mean time, you can use `git clone --single-branch --depth=1 -b [branch] https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox.git` to have lighter (shallow) repo locally. This is the cloning method currently used in the install scripts.
 
 # I want to switch the CPlantBox branch
-if you want to switch to the <remote_branch_name> branch after the first CPlantBox installation, use:
+if you want to switch to the <remote_branch_name> branch after the first CPlantBox installation, 
+you can use the script:
+```
+python3 switch_branch.py <remote_branch_name>
+```
+or do it by hand:
 ```
 git remote set-branches origin <remote_branch_name>
 git fetch -v --depth=1
@@ -91,6 +96,11 @@ git submodule update --recursive --init
 cmake .
 make
 ```
+or just download all history (instead of using the shallow clone):
+```
+git fetch --unshallow origin
+```
+
 # I cannot push my branch to the remote repository
 If you have installed CPlantBox via the python install scripts, the remote repository is saved by git is formated as "https://[...]", which does not allow you to push your branch. You can check if that is the case by running in the CPlantBox root folder:
 ```
