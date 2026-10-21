@@ -115,7 +115,10 @@ Run:
 ```
 git remote set-url origin git@github.com:Plant-Root-Soil-Interactions-Modelling/CPlantBox.git
 ```
-You should now be able to push.
+You should now be able to push. In case of conflicting histories, you will need to download all git-history first, i.e.
+```
+git fetch --unshallow origin
+```
 
 # Issues with the OpenGL
 If, after using the python install scripts, you get the error message \
